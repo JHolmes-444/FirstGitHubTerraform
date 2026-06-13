@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f1226" />
-  <title>Vector Vanish — Arrow Logic Puzzle</title>
+  <title>Glidepath — Paper Plane Puzzle</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9E%A1%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
   <div id="app">
     <header class="topbar">
       <div class="brand">
-        <span class="brand-mark">⤴</span>
+        <span class="brand-mark">✈</span>
         <div class="brand-text">
-          <h1>Vector Vanish</h1>
-          <span class="brand-sub">Arrow Logic Puzzle</span>
+          <h1>Glidepath</h1>
+          <span class="brand-sub">Paper Plane Puzzle</span>
         </div>
       </div>
       <div class="stats">
@@ -36,7 +36,7 @@
     </header>
 
     <main class="board-wrap">
-      <div id="board" class="board" role="grid" aria-label="Arrows puzzle board"></div>
+      <div id="board" class="board" role="grid" aria-label="Paper plane puzzle board"></div>
       <div id="overlay" class="overlay hidden" aria-hidden="true">
         <div class="overlay-card">
           <div class="overlay-emoji" id="overlay-emoji">🎉</div>
@@ -50,7 +50,7 @@
     </main>
 
     <div class="toolbar">
-      <button class="btn" id="btn-hint" title="Highlight a removable arrow">💡 Hint</button>
+      <button class="btn" id="btn-hint" title="Highlight a launchable plane">💡 Hint</button>
       <button class="btn" id="btn-undo" title="Undo last move">↺ Undo</button>
       <button class="btn" id="btn-restart" title="Restart this level">⟳ Restart</button>
       <button class="btn" id="btn-new" title="Generate a fresh level">✦ New</button>
@@ -58,7 +58,7 @@
     </div>
 
     <footer class="hint-bar">
-      <span id="tip">Tap an arrow to launch it off the grid — but only if its lane is clear.</span>
+      <span id="tip">Tap a plane to launch it off the grid — but only if its lane is clear.</span>
     </footer>
   </div>
 

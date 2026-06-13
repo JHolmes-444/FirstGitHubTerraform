@@ -1,8 +1,8 @@
-/* Vector Vanish — Arrow Logic Puzzle
- * Every arrow launches off the grid in the direction it points, but only if its
- * straight-line lane to the edge is clear of other arrows. Clear the whole grid
- * to win. Levels are generated in reverse so they are always solvable, and each
- * clear is graded 1–3 stars based on how few moves you used.
+/* Glidepath — Paper Plane Puzzle
+ * Every paper plane launches off the grid in the direction its nose points, but
+ * only if its straight-line lane to the edge is clear of other planes. Clear the
+ * whole grid to win. Levels are generated in reverse so they are always
+ * solvable, and each clear is graded 1–3 stars based on how few moves you used.
  */
 (() => {
   "use strict";
@@ -15,10 +15,14 @@
   };
   const DIR_NAMES = Object.keys(DIRS);
 
-  // Single arrow SVG (points up); rotated via CSS per direction.
-  const ARROW_SVG =
-    '<svg class="arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
-    '<path d="M12 2.6 21 12h-5.2v9.4H8.2V12H3z"/></svg>';
+  // Single paper-plane SVG (nose points up); rotated via CSS per direction.
+  // Two-tone via fill-opacity gives the folded-paper look while still picking up
+  // the per-direction color from `currentColor`.
+  const PLANE_SVG =
+    '<svg class="plane" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path fill="currentColor" d="M12 2.4 2.9 20.8 12 17.1Z"/>' +
+    '<path fill="currentColor" fill-opacity="0.6" d="M12 2.4 21.1 20.8 12 17.1Z"/>' +
+    "</svg>";
 
   const el = {
     board: document.getElementById("board"),
@@ -166,8 +170,8 @@
           cell.classList.add("filled");
           cell.dataset.dir = dir;
           cell.setAttribute("role", "button");
-          cell.setAttribute("aria-label", `Arrow pointing ${dir}`);
-          cell.innerHTML = ARROW_SVG;
+          cell.setAttribute("aria-label", `Paper plane pointing ${dir}`);
+          cell.innerHTML = PLANE_SVG;
         }
         el.board.appendChild(cell);
       }
@@ -205,7 +209,7 @@
       void cell.offsetWidth; // restart animation
       cell.classList.add("blocked");
       beep(140, 0.05, "square");
-      setTip("Blocked! Clear the arrows in its path first.");
+      setTip("Blocked! Clear the planes in its lane first.");
       return;
     }
 
@@ -287,8 +291,8 @@
     cell.classList.add("filled");
     cell.dataset.dir = last.dir;
     cell.setAttribute("role", "button");
-    cell.setAttribute("aria-label", `Arrow pointing ${last.dir}`);
-    cell.innerHTML = ARROW_SVG;
+    cell.setAttribute("aria-label", `Paper plane pointing ${last.dir}`);
+    cell.innerHTML = PLANE_SVG;
     updateStats();
     setTip("Move undone.");
   }
@@ -303,13 +307,13 @@
           cell.classList.remove("hint");
           void cell.offsetWidth;
           cell.classList.add("hint");
-          setTip("This arrow has a clear path — fire it!");
+          setTip("This plane has a clear lane — launch it!");
           setTimeout(() => cell.classList.remove("hint"), 1700);
           return;
         }
       }
     }
-    setTip("No arrow is free right now — try Undo.");
+    setTip("No plane is free right now — try Undo.");
   }
 
   /* ------------------------------ Overlay -------------------------------- */
@@ -351,11 +355,11 @@
   }
 
   const TIPS = [
-    "Tap an arrow to launch it off the grid — but only if its lane is clear.",
+    "Tap a plane to launch it off the grid — but only if its lane is clear.",
     "Work from the edges inward, like peeling an onion.",
-    "Look for arrows with a wide-open lane before touching the center.",
-    "Every arrow you launch can unblock a whole chain of others.",
-    "Stuck? Use Undo, or 💡 Hint to spot a free arrow.",
+    "Look for planes with a wide-open lane before touching the center.",
+    "Every plane you launch can unblock a whole chain of others.",
+    "Stuck? Use Undo, or 💡 Hint to spot a free plane.",
   ];
   const WIN_LINES = [
     "Nice sequencing.",

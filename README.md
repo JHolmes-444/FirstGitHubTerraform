@@ -1,13 +1,16 @@
-# Vector Vanish — Arrow Logic Puzzle
+# Glidepath — Paper Plane Puzzle
 
-A small, self-contained browser puzzle game. The grid is packed with arrows.
-Tap an arrow and it **launches off the grid** in the direction it points — but
-only if its straight-line lane to the edge is clear of other arrows. Clear the
-whole grid to win, then keep going as the boards grow.
+A small, self-contained browser puzzle game. The grid is packed with paper
+planes. Tap a plane and it **launches off the grid** in the direction its nose
+points — but only if its straight-line lane to the edge is clear of other
+planes. Clear the whole grid to win, then keep going as the boards grow.
 
-It's inspired by the "fire the arrows off the board" genre of logic puzzles, but
-it's its own thing: original name, art, copy, and a 1–3 star rating system that
-grades how cleanly you solve each board.
+A *glidepath* is the path an aircraft follows to its destination — which is
+exactly the puzzle: find the order that gives every plane a clear lane out.
+
+It's inspired by the "slide the pieces off the board" genre of logic puzzles,
+but it's its own thing: original name, art, copy, and a 1–3 star rating system
+that grades how cleanly you solve each board.
 
 ## Play it
 
@@ -29,17 +32,17 @@ python3 -m http.server 8000
 
 ## How to play
 
-- **Tap an arrow** to launch it off the grid in the direction it points.
-- An arrow can only leave if **nothing is in its lane** between it and the edge.
-- Tap a blocked arrow and it just shakes — clear its path first.
-- Removing one arrow often **unblocks a chain** of others.
-- Clear every arrow to finish the level. Boards get bigger and denser as you go.
+- **Tap a plane** to launch it off the grid in the direction its nose points.
+- A plane can only leave if **nothing is in its lane** between it and the edge.
+- Tap a blocked plane and it just shakes — clear its lane first.
+- Launching one plane often **unblocks a chain** of others.
+- Clear every plane to finish the level. Boards get bigger and denser as you go.
 
 ### Controls
 
 | Action            | How                          |
 | ----------------- | ---------------------------- |
-| Launch an arrow   | Click / tap it               |
+| Launch a plane    | Click / tap it               |
 | Hint              | 💡 button or `h`             |
 | Undo              | ↺ button or `Ctrl/Cmd + Z`   |
 | Restart level     | ⟳ button or `r`              |
@@ -56,10 +59,10 @@ Each clear is graded:
 
 ## How levels stay solvable
 
-Boards are generated **in reverse removal order**. Each arrow is placed only with
-a direction whose lane to the edge is already clear of previously placed arrows.
-Playing that sequence forward is therefore always a valid solution, so every
-generated level can be completed.
+Boards are generated **in reverse departure order**. Each plane is placed only
+with a direction whose lane to the edge is already clear of previously placed
+planes. Launching them in that sequence forward is therefore always a valid
+solution, so every generated level can be completed.
 
 ## Project structure
 
